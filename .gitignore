@@ -1,0 +1,18 @@
+
+# Maven
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Uploaded images
+uploads/
+
+# Application secrets
+application.properties
+application-*.properties
+
+# OS
+.DS_Store
+Thumbs.db

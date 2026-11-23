@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8">
+  <title>hyggeなひととき</title>
+</head>
+<body>
+
+<h1>hyggeなひととき</h1>
+
+<h2>新規投稿</h2>
+
+<form th:action="@{/submit}" method="post" enctype="multipart/form-data">
+
+  <div>
+    <label>投稿内容</label>
+    <textarea
+        name="message" required>
+        </textarea>
+  </div>
+
+  <div>
+    <label>画像（任意）</label>
+    <input type="file" name="image" accept="image/">
+  </div>
+
+  <button type="submit">投稿する</button>
+</form>
+
+<hr>
+
+<h2>これまでの投稿</h2>
+
+<div th:each="post : ${posts}">
+  <p th:text="${post.message}"></p>
+
+  <!-- 画像がある場合だけ表示 -->
+  <img th:if="${post.imageName != null}"
+       th:src="@{/uploads/{fileName}(fileName=${post.imageName})}"
+       style="max-width: 300px;"
+  >
+  <p th:text="${#temporals.format(post.createdAt, 'yyyy/MM/dd HH:mm')}"></p>
+  <hr>
+</div>
+
+<a th:href="@{/}">メニューに戻る</a>
+
+</body>
+</html>
