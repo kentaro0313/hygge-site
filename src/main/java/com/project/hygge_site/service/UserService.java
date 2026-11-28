@@ -20,7 +20,7 @@ public class UserService {
   }
 
   //ユーザー登録
-  public void register(User user){
+  public void registerUser(User user){
 
     //メールアドレスの重複チェック
     if(userRepository.existsByEmail(user.getEmail())){
