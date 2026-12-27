@@ -1,7 +1,10 @@
 package com.project.hygge_site.controller;
 
 import com.project.hygge_site.entity.Post;
+import com.project.hygge_site.entity.User;
+import com.project.hygge_site.repository.UserRepository;
 import com.project.hygge_site.service.PostService;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,9 +22,11 @@ import java.util.UUID;
 public class PostController {
 
   private final PostService postService;
+  private final UserRepository userRepository;
 
-  public PostController(PostService postService){
+  public PostController(PostService postService, UserRepository userRepository){
     this.postService = postService;
+    this.userRepository = userRepository;
   }
 
   @GetMapping("/")
@@ -40,10 +45,20 @@ public class PostController {
   @PostMapping("/submit")
   public String submitPost(
       @RequestParam("message") String message,
-      @RequestParam(value = "image", required = false)MultipartFile image) {
+      @RequestParam(value = "image", required = false)MultipartFile image,
+      Authentication authentication) {
 
     Post post =new Post();
     post.setMessage(message);
+
+    //ログイン中のユーザーのメールアドレスを取得
+    String email = authentication.getName();
+
+    //メールアドレスからユーザーを取得
+    User user = userRepository.findByEmail(email).orElseThrow(() -> new IllegalStateException("ユーザーが見つかりません"));
+
+    //投稿にユーザーを紐づける
+    post.setUser(user);
 
     if(image != null && !image.isEmpty()){
 
