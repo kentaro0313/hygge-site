@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <title>hyggeなひととき</title>
+  <style>
+    .post-info {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .post-info p {
+        margin: 0;
+    }
+  </style>
 </head>
 <body>
 
@@ -34,16 +45,34 @@
 <div th:each="post : ${posts}">
   <p th:text="${post.message}"></p>
 
+
   <!-- 画像がある場合だけ表示 -->
   <img th:if="${post.imageName != null}"
        th:src="@{/uploads/{fileName}(fileName=${post.imageName})}"
        style="max-width: 300px;"
   >
-  <p th:text="${#temporals.format(post.createdAt, 'yyyy/MM/dd HH:mm')}"></p>
+
+
+  <div class="post-info">
+    <p>
+      投稿者：
+      <span th:if="${post.user != null}"
+            th:text="${post.user.username}"></span>
+
+      <span th:if="${post.user == null}">
+            匿名
+        </span>
+    </p>
+
+    <p th:text="${#temporals.format(post.createdAt, 'yyyy/MM/dd HH:mm')}"></p>
+  </div>
   <hr>
 </div>
 
 <a th:href="@{/}">メニューに戻る</a>
+<form th:action="@{/logout}" method="post">
+  <button type="submit">ログアウト</button>
+</form>
 
 </body>
 </html>
